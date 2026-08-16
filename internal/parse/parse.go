@@ -38,7 +38,9 @@ func ParseSpec(r io.Reader) (*graph.Graph, error) {
 				continue
 			}
 			g.AddNode(dep)
-			_ = g.AddEdge(dep, target)
+			if err := g.AddEdge(dep, target); err != nil {
+				return nil, fmt.Errorf("line %d: %w", lineNo, err)
+			}
 		}
 	}
 	if err := sc.Err(); err != nil {
